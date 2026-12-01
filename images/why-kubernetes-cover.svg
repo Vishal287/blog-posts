@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b2e"/></linearGradient>
+<linearGradient id="accent"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><text x="72" y="92" font-size="22" font-weight="600" fill="#8b98b8" letter-spacing="3">VMs  →  CONTAINERS  →  KUBERNETES</text>
+<text x="72" y="164" font-size="58" font-weight="800" fill="#f2f4f8">“It works on my machine”</text>
+<text x="72" y="222" font-size="34" font-weight="600" fill="#b6c2dd">Why we need containers, and where Kubernetes fits</text>
+<rect x="72" y="248" width="150" height="6" rx="3" fill="url(#accent)"/>
+<rect x="72" y="290" width="304" height="290" rx="14" fill="#101726" stroke="#2f3d63"/><text x="96" y="326" font-size="16" font-weight="700" fill="#8b98b8" letter-spacing="2">VMs</text>
+<rect x="448" y="290" width="304" height="290" rx="14" fill="#101726" stroke="#2f3d63"/><text x="472" y="326" font-size="16" font-weight="700" fill="#4f8cff" letter-spacing="2">CONTAINERS</text>
+<rect x="824" y="290" width="304" height="290" rx="14" fill="#101726" stroke="#2f3d63"/><text x="848" y="326" font-size="16" font-weight="700" fill="#2dd4bf" letter-spacing="2">KUBERNETES</text>
+<rect x="92" y="344" width="128" height="148" rx="9" fill="none" stroke="#5b6785" stroke-dasharray="5 4"/>
+<rect x="102" y="354" width="108" height="38" rx="6" fill="#ff7b72" fill-opacity=".16"/><text x="156" y="379" font-size="16" font-weight="600" fill="#f2f4f8" text-anchor="middle">App A</text>
+<rect x="102" y="398" width="108" height="84" rx="6" fill="#8b98b8" fill-opacity=".18"/><text x="156" y="436" font-size="15" font-weight="600" fill="#c9d1e4" text-anchor="middle">Full OS</text><text x="156" y="458" font-size="13" fill="#8b98b8" text-anchor="middle">heavy</text>
+<rect x="228" y="344" width="128" height="148" rx="9" fill="none" stroke="#5b6785" stroke-dasharray="5 4"/>
+<rect x="238" y="354" width="108" height="38" rx="6" fill="#ff7b72" fill-opacity=".16"/><text x="292" y="379" font-size="16" font-weight="600" fill="#f2f4f8" text-anchor="middle">App B</text>
+<rect x="238" y="398" width="108" height="84" rx="6" fill="#8b98b8" fill-opacity=".18"/><text x="292" y="436" font-size="15" font-weight="600" fill="#c9d1e4" text-anchor="middle">Full OS</text><text x="292" y="458" font-size="13" fill="#8b98b8" text-anchor="middle">heavy</text>
+<rect x="92" y="500" width="264" height="30" rx="6" fill="#2a3350"/><text x="224" y="520" font-size="14" fill="#b6c2dd" text-anchor="middle">Hypervisor + hardware</text>
+<text x="224" y="560" font-size="16" fill="#b6c2dd" text-anchor="middle">Isolate the operating system</text>
+<rect x="468" y="344" width="82" height="148" rx="9" fill="#4f8cff" fill-opacity=".1" stroke="#4f8cff" stroke-opacity=".7"/>
+<rect x="476" y="354" width="66" height="38" rx="6" fill="#2dd4bf" fill-opacity=".22"/><text x="509" y="379" font-size="15" font-weight="600" fill="#f2f4f8" text-anchor="middle">App A</text>
+<rect x="476" y="398" width="66" height="34" rx="6" fill="#4f8cff" fill-opacity=".22"/><text x="509" y="420" font-size="13" fill="#c9d1e4" text-anchor="middle">deps</text>
+<rect x="558" y="344" width="82" height="148" rx="9" fill="#4f8cff" fill-opacity=".1" stroke="#4f8cff" stroke-opacity=".7"/>
+<rect x="566" y="354" width="66" height="38" rx="6" fill="#2dd4bf" fill-opacity=".22"/><text x="599" y="379" font-size="15" font-weight="600" fill="#f2f4f8" text-anchor="middle">App B</text>
+<rect x="566" y="398" width="66" height="34" rx="6" fill="#4f8cff" fill-opacity=".22"/><text x="599" y="420" font-size="13" fill="#c9d1e4" text-anchor="middle">deps</text>
+<rect x="648" y="344" width="82" height="148" rx="9" fill="#4f8cff" fill-opacity=".1" stroke="#4f8cff" stroke-opacity=".7"/>
+<rect x="656" y="354" width="66" height="38" rx="6" fill="#2dd4bf" fill-opacity=".22"/><text x="689" y="379" font-size="15" font-weight="600" fill="#f2f4f8" text-anchor="middle">App C</text>
+<rect x="656" y="398" width="66" height="34" rx="6" fill="#4f8cff" fill-opacity=".22"/><text x="689" y="420" font-size="13" fill="#c9d1e4" text-anchor="middle">deps</text>
+<rect x="468" y="500" width="264" height="30" rx="6" fill="#2a3350"/><text x="600" y="520" font-size="14" fill="#b6c2dd" text-anchor="middle">Shared host kernel</text>
+<text x="600" y="560" font-size="16" fill="#b6c2dd" text-anchor="middle">Isolate the process</text>
+<rect x="844" y="344" width="80" height="40" rx="7" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-opacity=".75"/><text x="884" y="369" font-size="14" text-anchor="middle" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">app</text>
+<rect x="936" y="344" width="80" height="40" rx="7" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-opacity=".75"/><text x="976" y="369" font-size="14" text-anchor="middle" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">app</text>
+<rect x="1028" y="344" width="80" height="40" rx="7" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-opacity=".75"/><text x="1068" y="369" font-size="14" text-anchor="middle" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">app</text>
+<rect x="844" y="394" width="80" height="40" rx="7" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-opacity=".75"/><text x="884" y="419" font-size="14" text-anchor="middle" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">app</text>
+<rect x="936" y="394" width="80" height="40" rx="7" fill="#e3b341" fill-opacity=".16" stroke="#e3b341" stroke-opacity=".75"/><text x="976" y="419" font-size="14" text-anchor="middle" fill="#e3b341" font-family="Menlo, Consolas, monospace">restart</text>
+<rect x="1028" y="394" width="80" height="40" rx="7" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-opacity=".75"/><text x="1068" y="419" font-size="14" text-anchor="middle" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">app</text>
+<rect x="844" y="444" width="80" height="40" rx="7" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-opacity=".75"/><text x="884" y="469" font-size="14" text-anchor="middle" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">app</text>
+<rect x="936" y="444" width="80" height="40" rx="7" fill="#2dd4bf" fill-opacity=".16" stroke="#2dd4bf" stroke-opacity=".75"/><text x="976" y="469" font-size="14" text-anchor="middle" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">app</text>
+<rect x="1028" y="444" width="80" height="40" rx="7" fill="#4f8cff" fill-opacity=".16" stroke="#4f8cff" stroke-opacity=".75" stroke-dasharray="5 4"/><text x="1068" y="469" font-size="14" text-anchor="middle" fill="#4f8cff" font-family="Menlo, Consolas, monospace">+1</text>
+<rect x="844" y="500" width="264" height="30" rx="6" fill="#2a3350"/><text x="976" y="520" font-size="14" fill="#b6c2dd" text-anchor="middle">Self-healing · auto-scaling</text>
+<text x="976" y="560" font-size="16" fill="#b6c2dd" text-anchor="middle">Keep them running at scale</text></g>
+<g transform="translate(386,435)" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H50M40 -12L52 0L40 12"/></g>
+<g transform="translate(762,435)" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H50M40 -12L52 0L40 12"/></g>
+</svg>
