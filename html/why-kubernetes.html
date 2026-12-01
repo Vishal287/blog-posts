@@ -1,0 +1,57 @@
+<p>A feature works perfectly on your laptop. Your teammate runs the same code and it breaks. You fix it together, deploy to production, and it breaks again.</p>
+<p>A few years ago, this was normal. Building software was hard, and deploying it was even harder. Most of the pain came from one thing: <strong>compatibility issues</strong> between the machines we developed on and the VMs we deployed to.</p>
+<p>In this post, I&#39;ll walk through that journey, from VMs to containers to Kubernetes, and explain why each step was needed.</p>
+<h2>Why were VM deployments so difficult?</h2>
+<p>Deploying to a VM isn&#39;t wrong in itself. But it&#39;s a delicate process, and when something goes wrong, the cause is hard to find and fix.</p>
+<p>Let&#39;s take an example. Two developers are working on the same project:</p>
+<ol>
+<li><strong>Developer A uses Windows.</strong> They install the drivers and dependencies for Windows, build a feature, and test it. It works fine.</li>
+<li><strong>Developer B uses a Mac.</strong> They install everything for macOS, start the application, and Developer A&#39;s feature fails.</li>
+</ol>
+<p>Why? The two operating systems have different structures, requirements and dependency versions.</p>
+<p>Let&#39;s say they fix it somehow and the feature is ready to deploy. But the production server runs Linux, so the environment changes again, and the feature breaks in production.</p>
+<p>For a big project, like a financial, accounting or banking service, that&#39;s a serious problem. The application isn&#39;t reliable anymore. And debugging in production is risky, so the developers have to set up Linux on their own machines just to reproduce the issue.</p>
+<h2>Doesn&#39;t using Linux everywhere fix it?</h2>
+<p>Not really. Suppose both developers switch to Linux, fix the bug and deploy again. The same thing can still happen, because their OS versions, installed packages and hardware may still differ from each other and from the server.</p>
+<p>So how do we fix this for good?</p>
+<h2>Containers to the rescue</h2>
+<p>This problem is solved by <strong>containerization</strong>.</p>
+<p>In real life, a container holds things so they&#39;re easy to move and manage. In software, it&#39;s the same idea. A container packages your application together with all the dependencies, packages and configuration it needs to run.</p>
+<p>Now the application doesn&#39;t depend on each developer&#39;s OS. It runs inside its own isolated environment, on top of a container runtime. That changes a lot:</p>
+<ul>
+<li><strong>Everyone runs the same environment.</strong> Windows, Mac or Linux, the app sees the same setup.</li>
+<li><strong>Fixes carry over.</strong> When one developer fixes an environment issue in the container, the others won&#39;t hit that same issue again.</li>
+<li><strong>Production matches development.</strong> We don&#39;t deploy the raw application anymore. We deploy the container, so deployment and debugging become much easier.</li>
+</ul>
+<p>Containers don&#39;t remove every difference. Environment variables, CPU architecture and real production data can still cause bugs. But the classic &quot;it works on my machine&quot; problem mostly goes away.</p>
+<h2>Why is every company using containers?</h2>
+<p><strong>They&#39;re easier to manage and scale.</strong> Scaling VMs is slow and heavy. Scaling containers is quick and easy.</p>
+<p><strong>They let many apps share one machine.</strong> Say one application needs an old version of a library and another needs the latest one. With VMs, you&#39;d often run a separate VM for each, which needs powerful servers, virtualization and a lot of money. With containers, each app carries its own dependencies, so both can run side by side on the same host.</p>
+<p>There&#39;s one catch. Containers share the host&#39;s kernel, so Linux containers need a Linux host and Windows containers need a Windows host. On Windows and Mac, Docker Desktop handles this by running a small Linux VM in the background.</p>
+<p>If you remember one line from this section, make it this one:</p>
+<blockquote>
+<p><strong>VMs isolate operating systems. Containers isolate processes.</strong></p>
+</blockquote>
+<h2>Docker, containerd and OCI</h2>
+<p>Docker is the most popular container tool because it&#39;s easy to use and has a huge community. But Docker isn&#39;t the only option. There are several container runtimes, and Kubernetes itself usually uses one called <strong>containerd</strong>. In fact, Docker uses containerd under the hood too.</p>
+<p>So how can an image built with Docker run on a completely different runtime? Because of the <strong>OCI (Open Container Initiative)</strong>. It defines standard formats for container images and runtimes, so tools that follow it can work with each other.</p>
+<h2>If Docker solved the VM problem, why do we need Kubernetes?</h2>
+<p>Moving from VMs to containers changed <em>how</em> we deploy. But some old problems were still there.</p>
+<p>On a VM, I&#39;d use a process manager like <strong>pm2</strong>. It watches my Node.js process, and if the process stops, pm2 restarts it so the server stays available.</p>
+<p>Containers need the same care. When a container stops or becomes unhealthy, something has to bring it back. You could put pm2 inside the container, but containers are meant to be small and run one main process. Adding a process manager makes them bigger and harder to manage. And if the whole machine goes down, pm2 goes down with it. (There are container patterns for some of these needs, like the sidecar pattern, but they don&#39;t solve everything.)</p>
+<p>This is where <strong>Kubernetes (K8s)</strong> comes in. It&#39;s a <strong>container orchestrator</strong>, with built-in components made for exactly these cases:</p>
+<ul>
+<li><strong>Self-healing:</strong> it keeps watching your containers. If one crashes or becomes unhealthy, Kubernetes restarts or replaces it automatically. No manual work.</li>
+<li><strong>Scaling:</strong> it can scale your containers up or down based on load.</li>
+<li><strong>High availability:</strong> it spreads your app across machines, so one failure doesn&#39;t take everything down.</li>
+</ul>
+<p>Kubernetes isn&#39;t the only orchestrator. Docker Swarm is another option, for example. But Kubernetes has become the standard.</p>
+<h2>From VMs to a scalable system</h2>
+<p>Here&#39;s the full journey in short:</p>
+<ol>
+<li><strong>VMs</strong> gave us isolated servers, but every environment was a little different.</li>
+<li><strong>Containers</strong> packaged the app with its environment, so it runs the same everywhere.</li>
+<li><strong>Kubernetes</strong> keeps those containers healthy and scales them, so the whole system stays available.</li>
+</ol>
+<p>If you&#39;re still deploying straight to VMs, try containerizing one small project first. Once you&#39;re running more than a few containers, that&#39;s the time to look at Kubernetes.</p>
+<p>Have you faced a nasty &quot;it works on my machine&quot; bug? Or are you in the middle of moving to Kubernetes?</p>

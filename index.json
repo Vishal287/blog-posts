@@ -1,5 +1,21 @@
 [
   {
+    "title": "\"It Works on My Machine\": Why We Need Containers, and Where Kubernetes Fits",
+    "slug": "why-kubernetes",
+    "date": "2026-12-01",
+    "description": "The journey from VMs to containers to Kubernetes: why apps break between machines, how containers fix it, and why we still need an orchestrator to keep them running.",
+    "tags": [
+      "Docker",
+      "Kubernetes",
+      "Containers",
+      "DevOps"
+    ],
+    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/why-kubernetes-cover.png",
+    "file": "posts/why-kubernetes.md",
+    "html": "html/why-kubernetes.html",
+    "readingTime": 6
+  },
+  {
     "title": "I Built an AI Tool That Reads My GCP Logs and Fixes the Bug for Me",
     "slug": "ai-tool-gcp-logs-debugging",
     "date": "2026-11-22",
