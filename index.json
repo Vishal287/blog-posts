@@ -1,7 +1,7 @@
 [
   {
     "title": "\"It Works on My Machine\": Why We Need Containers, and Where Kubernetes Fits",
-    "slug": "why-kubernetes",
+    "slug": "from-vms-to-containers-to-kubernetes",
     "date": "2026-12-01",
     "description": "The journey from VMs to containers to Kubernetes: why apps break between machines, how containers fix it, and why we still need an orchestrator to keep them running.",
     "tags": [
@@ -10,14 +10,14 @@
       "Containers",
       "DevOps"
     ],
-    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/why-kubernetes-cover.png",
-    "file": "posts/why-kubernetes.md",
-    "html": "html/why-kubernetes.html",
+    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/from-vms-to-containers-to-kubernetes-cover.png",
+    "file": "posts/from-vms-to-containers-to-kubernetes.md",
+    "html": "html/from-vms-to-containers-to-kubernetes.html",
     "readingTime": 6
   },
   {
     "title": "I Built an AI Tool That Reads My GCP Logs and Fixes the Bug for Me",
-    "slug": "ai-tool-gcp-logs-debugging",
+    "slug": "debugging-gcp-logs-with-claude-code",
     "date": "2026-11-22",
     "description": "How I combined the GCP CLI, Claude Code and my local codebase to cut log debugging from 30-45 minutes to about 15, without handing an AI full access to production logs.",
     "tags": [
@@ -27,9 +27,9 @@
       "Debugging",
       "AI"
     ],
-    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/ai-tool-gcp-logs-debugging-cover.png",
-    "file": "posts/ai-tool-gcp-logs-debugging.md",
-    "html": "html/ai-tool-gcp-logs-debugging.html",
+    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/debugging-gcp-logs-with-claude-code-cover.png",
+    "file": "posts/debugging-gcp-logs-with-claude-code.md",
+    "html": "html/debugging-gcp-logs-with-claude-code.html",
     "readingTime": 6
   }
 ]
