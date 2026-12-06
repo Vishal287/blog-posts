@@ -1,0 +1,101 @@
+<p>When we start our backend developer journey, there is one name we hear again and again. We talk about it everywhere, and it&#39;s a fundamental part of client-server architecture. As expected, we start our journey by learning and implementing that concept: the REST API.</p>
+<p>But when we start learning more about it, we run into a lot of confusion. It&#39;s a real problem, because we learn it and implement it, but when we need to explain it, we get confused. Some places call it a REST API, and sometimes we hear it called the REST standard. So here I&#39;ll go through it and explain what REST actually is, why it exists and how it was introduced. Let&#39;s start.</p>
+<h2>How it started</h2>
+<p>When the internet grew and the World Wide Web (WWW) became popular, people around the world started to develop web applications. That was the starting point of the simple client-server architecture. If we think about it deeply, it&#39;s just one call over the internet to a specific IP address to send or ask for some information. It&#39;s a simple thing, so there&#39;s no problem, right?</p>
+<p>But as the internet developed, some developers started to see issues. In one internet call, we simply send a query, which is a string, and on the other side the server responds accordingly, reading or sending information based on that query. But here is the issue: there was no standard that defined how to indicate a confirmation or an error.</p>
+<p>Think about it like this. My browser sends a request to google.com and gets something back, but how do I know what that response means? Did the request work, was the page not found, or did something fail on Google&#39;s server? Without a standard way to say this, I just assume Google&#39;s server isn&#39;t responding or is down. This causes two issues:</p>
+<ol>
+<li>I&#39;m only assuming. I don&#39;t know whether the issue is in my request, in the internet, or whether Google&#39;s server is actually down.</li>
+<li>Because the reason is unclear, I&#39;m not able to fix the issue.</li>
+</ol>
+<p>At scale, this becomes a major issue as the internet grows and more advanced systems start to be built. To solve this issue, HTTP came into the picture.</p>
+<h2>What is an HTTP API?</h2>
+<p>To solve the problem, <strong>HTTP (Hypertext Transfer Protocol)</strong> defined some standards. Tim Berners-Lee created it in 1991, and today it&#39;s maintained as IETF standards (RFC 9110 is the current one). It defines what a request should look like, how we know whether it&#39;s a read request or a write request, how we know the result or confirmation of that request, and what should be included in a request. These standards (rules) were discussed and finalized for all applications, servers and clients around the world to follow. Any API that runs over HTTP is called an <strong>HTTP API</strong>.</p>
+<p>HTTP introduced methods, the request body, status codes, responses, headers and some security rules. For example, when we make a read request, it includes the request method, headers and so on, and the server needs to send the response with a proper status code so the client can act accordingly and we know the actual result of that request. Now both the client and the server follow the same standard, so the issue is solved.</p>
+<p>Here are some examples:</p>
+<p><strong>HTTP status codes:</strong></p>
+<ul>
+<li><code>1xx</code>: Informational</li>
+<li><code>2xx</code>: Success</li>
+<li><code>3xx</code>: Redirection</li>
+<li><code>4xx</code>: Client error</li>
+<li><code>5xx</code>: Server error</li>
+</ul>
+<p><strong>HTTP methods:</strong></p>
+<ul>
+<li><code>GET</code></li>
+<li><code>POST</code></li>
+<li><code>PUT</code></li>
+<li><code>PATCH</code></li>
+<li><code>DELETE</code></li>
+<li><code>OPTIONS</code></li>
+</ul>
+<p>A read request and its response look like this:</p>
+<pre><code class="language-http">GET /users/42 HTTP/1.1
+Host: api.example.com
+Accept: application/json
+</code></pre>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ &quot;id&quot;: 42, &quot;name&quot;: &quot;Asha&quot; }
+</code></pre>
+<p>If the user doesn&#39;t exist, the server sends <code>404 Not Found</code> instead, so the client knows exactly what happened.</p>
+<h2>The next problem</h2>
+<p>But as time went on, another problem came up. HTTP only defines the standard for what a request and a response look like. HTTP defines what each method means (for example, <code>GET</code> should only read data, and <code>PUT</code> and <code>DELETE</code> are idempotent, which means sending the same request twice has the same effect as sending it once), but it didn&#39;t say how to design your endpoints. So developers built applications based on their own standards, and that became a bigger problem.</p>
+<p>When other developers went through that code, it was time-consuming and very complex to change, because just by reading an API endpoint, a developer didn&#39;t know which API did what work. On the internet, this information is sent in a simple string format.</p>
+<p>To solve this issue, REST was introduced. It&#39;s not an API, and it&#39;s not a standard either. It&#39;s an <strong>architectural style</strong>, and when we follow this style to develop an API, it&#39;s called a REST API.</p>
+<h2>What is REST?</h2>
+<p>REST is an architectural style that Roy Fielding described in his PhD dissertation in 2000. It&#39;s used to develop APIs in an easy, consistent and scalable way. Its core idea is to design the API around <strong>resources</strong> (users, orders, products), not actions. Developing the application doesn&#39;t complete the work; managing it is also part of the cycle. As developers, we need to write code that follows a standard, so other developers aren&#39;t confused and can understand the code. Developing APIs using REST is easy and scalable, and that&#39;s why it became so popular.</p>
+<p>REST defines rules like where and when to use which API method, which method to use for which request, and which status code to send in which scenario.</p>
+<p>Here is what REST means:</p>
+<ul>
+<li><strong>Representational:</strong> When you request data from a server, it&#39;s represented in a certain format, and that format is the same on both sides. Usually we use one of two major formats: JSON or XML.</li>
+<li><strong>State:</strong> The data you receive shows the current state of the resource, for example a user as it&#39;s stored on the server right now.</li>
+<li><strong>Transfer:</strong> It means using the standard methods to move (transfer) the data.</li>
+</ul>
+<p>Let&#39;s understand what these actually mean with some examples:</p>
+<ul>
+<li>When we send a read request, we now know to use the <code>GET</code> method, with no request body and all the required standard headers. On the server side, it sends the data with a proper response status code so the client can act on it.</li>
+<li>When we send a write request, it&#39;s recommended to use <code>POST</code> when the data is completely new, and <code>PUT</code>/<code>PATCH</code> when we&#39;re modifying something. <code>PUT</code> replaces the whole resource, and <code>PATCH</code> changes only some fields. These requests include a request body. When the data isn&#39;t in the proper format, the server throws a <code>4xx</code> status code with a message, so the client can act on it and the user can change their data accordingly.</li>
+<li>Similarly, when we need to delete information from the server, we use <code>DELETE</code>, and it doesn&#39;t contain a request body.</li>
+</ul>
+<h2>How is the code different with and without REST?</h2>
+<p>Here are some API endpoints that show the difference:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Use case</th>
+<th align="left">Action-style endpoints</th>
+<th align="left">RESTful endpoints</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Get users from the server</td>
+<td align="left"><code>POST /get-users</code></td>
+<td align="left"><code>GET /users</code></td>
+</tr>
+<tr>
+<td align="left">Create a user on the server</td>
+<td align="left"><code>POST /create-user</code></td>
+<td align="left"><code>POST /users</code></td>
+</tr>
+<tr>
+<td align="left">Update a user on the server</td>
+<td align="left"><code>POST /update-user</code></td>
+<td align="left"><code>PUT /users/:id</code> or <code>PATCH /users/:id</code></td>
+</tr>
+<tr>
+<td align="left">Delete a user on the server</td>
+<td align="left"><code>DELETE /delete-user</code></td>
+<td align="left"><code>DELETE /users/:id</code></td>
+</tr>
+<tr>
+<td align="left">Get a user from the server by ID</td>
+<td align="left"><code>GET /get-user/:id</code></td>
+<td align="left"><code>GET /users/:id</code></td>
+</tr>
+</tbody></table>
+<p>You can see the difference here. Using REST is very simple, easy and understandable, because it defines the endpoint once with different methods. By using the method, the server knows which request is a read, write or delete, and the endpoints are clear and readable.</p>
+<p>When we don&#39;t follow REST, we need to define a separate endpoint for each piece of work, and there&#39;s no proper rule for which method to use for which purpose. On the server side, the application is hard to manage and scale.</p>
+<p>I hope the difference is clear now and your confusion is cleared up.</p>

@@ -1,5 +1,21 @@
 [
   {
+    "title": "REST API vs REST: What REST Means and Why It Exists",
+    "slug": "rest-api-vs-rest",
+    "date": "2026-12-06",
+    "description": "REST is not an API or a standard. It is an architectural style on top of HTTP. What HTTP solved, what was still missing, and how REST filled the gap.",
+    "tags": [
+      "REST",
+      "HTTP",
+      "API Design",
+      "Backend"
+    ],
+    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/rest-api-vs-rest-cover.png",
+    "file": "posts/rest-api-vs-rest.md",
+    "html": "html/rest-api-vs-rest.html",
+    "readingTime": 7
+  },
+  {
     "title": "\"It Works on My Machine\": Why We Need Containers, and Where Kubernetes Fits",
     "slug": "from-vms-to-containers-to-kubernetes",
     "date": "2026-12-01",
