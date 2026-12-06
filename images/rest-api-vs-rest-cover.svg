@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b2e"/></linearGradient>
+<linearGradient id="accent"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="72" y="92" font-size="22" font-weight="600" fill="#8b98b8" letter-spacing="3">HTTP  →  REST  →  REST API</text>
+<text x="72" y="164" font-size="58" font-weight="800" fill="#f2f4f8">REST API vs REST</text>
+<text x="72" y="222" font-size="34" font-weight="600" fill="#b6c2dd">What REST means and why it exists</text>
+<rect x="72" y="248" width="150" height="6" rx="3" fill="url(#accent)"/>
+<rect x="72" y="290" width="470" height="300" rx="14" fill="#101726" stroke="#2f3d63"/>
+<text x="96" y="326" font-size="16" font-weight="700" fill="#ff7b72" letter-spacing="2">ACTION-STYLE ENDPOINTS</text>
+<rect x="92" y="342" width="430" height="38" rx="7" fill="#ff7b72" fill-opacity=".08" stroke="#ff7b72" stroke-opacity=".55" stroke-dasharray="5 4"/>
+<text x="110" y="367" font-size="17" font-weight="700" fill="#4f8cff" font-family="Menlo, Consolas, monospace">POST</text>
+<text x="200" y="367" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/get-users</text>
+<rect x="92" y="390" width="430" height="38" rx="7" fill="#ff7b72" fill-opacity=".08" stroke="#ff7b72" stroke-opacity=".55" stroke-dasharray="5 4"/>
+<text x="110" y="415" font-size="17" font-weight="700" fill="#4f8cff" font-family="Menlo, Consolas, monospace">POST</text>
+<text x="200" y="415" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/create-user</text>
+<rect x="92" y="438" width="430" height="38" rx="7" fill="#ff7b72" fill-opacity=".08" stroke="#ff7b72" stroke-opacity=".55" stroke-dasharray="5 4"/>
+<text x="110" y="463" font-size="17" font-weight="700" fill="#4f8cff" font-family="Menlo, Consolas, monospace">POST</text>
+<text x="200" y="463" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/update-user</text>
+<rect x="92" y="486" width="430" height="38" rx="7" fill="#ff7b72" fill-opacity=".08" stroke="#ff7b72" stroke-opacity=".55" stroke-dasharray="5 4"/>
+<text x="110" y="511" font-size="17" font-weight="700" fill="#ff7b72" font-family="Menlo, Consolas, monospace">DELETE</text>
+<text x="200" y="511" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/delete-user</text>
+<rect x="92" y="538" width="430" height="32" rx="6" fill="#2a3350"/><text x="307" y="559" font-size="15" fill="#b6c2dd" text-anchor="middle">A new endpoint name for every action</text>
+<rect x="658" y="290" width="470" height="300" rx="14" fill="#101726" stroke="#2f3d63"/>
+<text x="682" y="326" font-size="16" font-weight="700" fill="#2dd4bf" letter-spacing="2">RESTFUL ENDPOINTS</text>
+<rect x="678" y="342" width="430" height="38" rx="7" fill="#2dd4bf" fill-opacity=".08" stroke="#2dd4bf" stroke-opacity=".55"/>
+<text x="696" y="367" font-size="17" font-weight="700" fill="#2dd4bf" font-family="Menlo, Consolas, monospace">GET</text>
+<text x="786" y="367" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/users</text>
+<rect x="678" y="390" width="430" height="38" rx="7" fill="#2dd4bf" fill-opacity=".08" stroke="#2dd4bf" stroke-opacity=".55"/>
+<text x="696" y="415" font-size="17" font-weight="700" fill="#4f8cff" font-family="Menlo, Consolas, monospace">POST</text>
+<text x="786" y="415" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/users</text>
+<rect x="678" y="438" width="430" height="38" rx="7" fill="#2dd4bf" fill-opacity=".08" stroke="#2dd4bf" stroke-opacity=".55"/>
+<text x="696" y="463" font-size="17" font-weight="700" fill="#e3b341" font-family="Menlo, Consolas, monospace">PATCH</text>
+<text x="786" y="463" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/users/:id</text>
+<rect x="678" y="486" width="430" height="38" rx="7" fill="#2dd4bf" fill-opacity=".08" stroke="#2dd4bf" stroke-opacity=".55"/>
+<text x="696" y="511" font-size="17" font-weight="700" fill="#ff7b72" font-family="Menlo, Consolas, monospace">DELETE</text>
+<text x="786" y="511" font-size="17" fill="#f2f4f8" font-family="Menlo, Consolas, monospace">/users/:id</text>
+<rect x="678" y="538" width="430" height="32" rx="6" fill="#2a3350"/><text x="893" y="559" font-size="15" fill="#b6c2dd" text-anchor="middle">One resource, standard HTTP methods</text>
+</g>
+<g transform="translate(574,440)" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H50M40 -12L52 0L40 12"/></g>
+</svg>
