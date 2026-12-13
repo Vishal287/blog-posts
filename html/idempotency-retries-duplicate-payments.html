@@ -1,0 +1,101 @@
+<p>You pay for an order, and before the confirmation shows up, the power goes out or the platform goes down. When you open the app again, the order is placed and you were charged once. Why is your payment still successful, why don&#39;t you have to pay twice, and how does it still reach the server?</p>
+<p>When we order food, shop or pay online with one click, what we see is only about 10% of the engineering. This post is about one piece of the rest: not how a payment is processed, but what keeps you safe when something goes wrong.</p>
+<p>For sensitive operations like this, where we need to stop the same thing from happening twice and keep the customer experience good (and it&#39;s not only used for payments), we have a concept called <strong>idempotency</strong>.</p>
+<p>Idempotency is a design principle, not a library you install. Let&#39;s understand what it means.</p>
+<h2>An example</h2>
+<p>Say you&#39;re shopping for clothes. You add a few items to the cart, pay, and the platform goes down before the confirmation loads. Two things make sure you still end up with one order and one charge: <strong>retries</strong> and <strong>idempotency</strong>. Most platforms retry failed requests, and those retries are only safe when the API is idempotent.</p>
+<h2>What are retries?</h2>
+<p>A retry means that when a request fails, the system automatically tries the same action again after some time.</p>
+<p>When we add retries, we need to check which HTTP method we&#39;re using and whether it&#39;s idempotent. For sensitive actions, we need to make our retries idempotent, and that has to be handled in the code.</p>
+<p>Retries also need some rules, or they cause new problems:</p>
+<ul>
+<li><strong>Don&#39;t retry <code>4xx</code> errors.</strong> A wrong card number or a bad request won&#39;t become valid on the second try. Retry only timeouts, network errors and <code>5xx</code> responses.</li>
+<li><strong>Set a maximum number of attempts</strong>, usually 3 to 5. After that, show the user an error or push the request to a queue to handle later.</li>
+<li><strong>Increase the wait each time</strong> (exponential backoff), so you don&#39;t flood a server that&#39;s already struggling. For example, wait 1 second, then 2, then 4, then stop.</li>
+<li><strong>Add jitter</strong>, a small random delay on top of the wait. Without it, a thousand clients that failed at the same moment all retry at the same second and take the server down again.</li>
+</ul>
+<h2>What is idempotency?</h2>
+<p>Idempotency (or idempotence) means an operation leaves the server in the same state whether you run it once or multiple times. After the first run, repeating it doesn&#39;t change the outcome or cause extra side effects. The response can still differ, as you&#39;ll see with <code>DELETE</code> below.</p>
+<p>A simple way to see it: setting the account balance to 500 is idempotent. Run it ten times and the balance is still 500. Adding 500 to the balance is not idempotent. Run it twice by mistake and the customer has 1000 extra.</p>
+<h2>Which HTTP methods are idempotent?</h2>
+<p>Before choosing a technique, check which HTTP methods are already idempotent:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Method</th>
+<th align="left">Idempotent?</th>
+<th align="left">Note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>GET</code>, <code>HEAD</code></td>
+<td align="left">✅</td>
+<td align="left">Also safe: it doesn&#39;t change any data</td>
+</tr>
+<tr>
+<td align="left"><code>PUT</code></td>
+<td align="left">✅</td>
+<td align="left">Replaces the whole resource</td>
+</tr>
+<tr>
+<td align="left"><code>DELETE</code></td>
+<td align="left">✅</td>
+<td align="left">The second call may return <code>404</code>, but the state is the same</td>
+</tr>
+<tr>
+<td align="left"><code>POST</code></td>
+<td align="left">❌</td>
+<td align="left">Creates something new each time</td>
+</tr>
+<tr>
+<td align="left"><code>PATCH</code></td>
+<td align="left">⚠️ Depends</td>
+<td align="left">Set operations are idempotent; increments aren&#39;t</td>
+</tr>
+</tbody></table>
+<h2>Common techniques to make an API idempotent</h2>
+<p>These are the most common techniques. The right one depends on the requirement.</p>
+<ul>
+<li><strong>Idempotency key on requests:</strong> the client sends a unique key (usually a UUID) in an <code>Idempotency-Key</code> header. If the server sees the same key again, it returns the saved result instead of doing the work again.</li>
+<li><strong>Event ID for webhooks:</strong> every webhook comes with a unique event ID. We store the IDs we&#39;ve processed and skip any we&#39;ve already seen.</li>
+<li><strong>Unique indexes or constraints:</strong> the database itself rejects duplicate data.</li>
+<li><strong>Atomic upsert:</strong> update the record if it exists, or create it if it doesn&#39;t. Do this in one database operation (<code>updateOne(..., { upsert: true })</code> in MongoDB), not as a separate check and write. Otherwise two retries that arrive at the same time can both see &quot;doesn&#39;t exist&quot; and both create a record.</li>
+<li><strong>Conditional updates:</strong> only update the record when it&#39;s in the expected state. For example, only mark an order as paid while its status is still <code>pending</code>:</li>
+</ul>
+<pre><code class="language-js">await Order.updateOne({ _id: orderId, status: &#39;pending&#39; }, { $set: { status: &#39;paid&#39; } });
+</code></pre>
+<p>If the order is already <code>paid</code>, nothing changes.</p>
+<h2>Where does this fit in our example?</h2>
+<p>In the online shopping platform, checkout shows the payment page. For the payment, the platform uses a trusted third-party payment provider. In this flow, three different parties can send the same thing twice:</p>
+<ul>
+<li><strong>The customer</strong> taps &quot;Pay&quot; again because the page is stuck.</li>
+<li><strong>Our backend</strong> retries the charge request to the payment provider after a timeout.</li>
+<li><strong>The payment provider</strong> retries the webhook when our server doesn&#39;t respond.</li>
+</ul>
+<p>Idempotency protects us in two places.</p>
+<h3>1. Charging the customer only once</h3>
+<p>When the customer starts checkout, our backend creates the order and an idempotency key tied to that order. When it asks the payment provider to charge the customer, it sends that key with the request. If the request times out and our code retries it, the provider sees the same key and returns the original result instead of charging again. Stripe supports this with the <code>Idempotency-Key</code> header; check your provider&#39;s docs for its equivalent. This is what stops the customer from being charged twice.</p>
+<p>The key only works if you use it correctly:</p>
+<ul>
+<li><strong>Create the key once per order</strong>, not per tap or per request, and reuse it for every retry of that payment. If you generate a new key on each retry, the provider sees a new request every time and the protection is gone.</li>
+<li><strong>The server keeps the key and its result for a limited time.</strong> Stripe, for example, keeps keys for 24 hours.</li>
+<li><strong>The same key with a different request body is an error.</strong> The server should reject it, not process it as a new payment.</li>
+</ul>
+<p>The same key also handles the customer tapping &quot;Pay&quot; twice. Disable the button after the first tap, and if a second request still gets through, it&#39;s for the same order, so it carries the same key and is ignored.</p>
+<h3>2. Processing the payment only once</h3>
+<p>After the payment, the provider sends a webhook to our server so we know the status. On the backend, we have an API that we register with the payment provider to receive the webhook. In the webhook handler, we write code to update the order status and do the other work (send the confirmation email, reduce stock and so on).</p>
+<p>This handler needs to be idempotent. If our server is temporarily down or times out when the provider sends the webhook, the provider retries after some time and sends the same webhook again. Sometimes our server already processed the first one, but the provider never got our response, so the same event arrives twice. Without idempotency, we&#39;d mark the order as paid twice, send two emails and reduce the stock twice.</p>
+<p>To prevent this, we check whether we&#39;ve already processed this event ID. If we have, we return <code>200</code> and skip it. If not, we process it and save the ID.</p>
+<p>One catch: if we save the event ID but the order update fails, the next retry will be skipped and the order stays unpaid. In production, run both writes in a MongoDB transaction, or save the event ID only after the work succeeds and rely on the conditional update to make that work safe to repeat.</p>
+<h2>What happens when the platform goes down mid-payment</h2>
+<p>Putting it all together, here&#39;s the timeline from our example:</p>
+<ol>
+<li>The customer starts checkout. Our backend creates the order, saves the payment as <code>pending</code> with its idempotency key in the database, and then sends the charge request to the provider.</li>
+<li>The provider charges the card, but our platform goes down before the response comes back.</li>
+<li>Our backend comes back up, finds the <code>pending</code> payment in the database and retries the charge request with the <strong>same key</strong>. The provider recognises it and returns the original result. The customer is charged once.</li>
+<li>The provider sends the webhook. Our server is still recovering and times out, so the provider retries it a few minutes later.</li>
+<li>The webhook arrives, possibly twice. The first one marks the order as paid and saves the event ID. The second one finds the event ID already saved and is skipped.</li>
+<li>The customer opens the app and sees one order and one payment.</li>
+</ol>
+<h2>The takeaway</h2>
+<p>Whenever an operation can be retried (and in payments, that&#39;s almost always), ask what happens if it runs twice. Send an idempotency key when you call the payment provider, and make your webhook handler skip events it has already processed. That&#39;s how your customer pays once, even when the platform goes down in the middle of checkout.</p>

@@ -1,5 +1,23 @@
 [
   {
+    "title": "Why Did My Customer Get Charged Twice? Duplicates, Retries, and Idempotency",
+    "slug": "idempotency-retries-duplicate-payments",
+    "date": "2026-12-12",
+    "description": "What keeps an online payment from going through twice when the platform goes down mid-checkout: retries, idempotency keys and idempotent webhook handlers.",
+    "tags": [
+      "Idempotency",
+      "Payments",
+      "Webhooks",
+      "Node.js",
+      "MongoDB",
+      "Backend"
+    ],
+    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/idempotency-retries-duplicate-payments-cover.png",
+    "file": "posts/idempotency-retries-duplicate-payments.md",
+    "html": "html/idempotency-retries-duplicate-payments.html",
+    "readingTime": 8
+  },
+  {
     "title": "REST API vs REST: What REST Means and Why It Exists",
     "slug": "rest-api-vs-rest",
     "date": "2026-12-06",
