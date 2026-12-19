@@ -1,5 +1,22 @@
 [
   {
+    "title": "Your Code Has Git. Does Your Database?",
+    "slug": "database-version-control-with-migrations",
+    "date": "2026-12-19",
+    "description": "How database migrations give your database a version history: the types of migrations, how tools track them, how to rename a column with zero downtime, and what to check before running one in production.",
+    "tags": [
+      "Database",
+      "Migrations",
+      "SQL",
+      "PostgreSQL",
+      "Backend"
+    ],
+    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/database-version-control-with-migrations-cover.png",
+    "file": "posts/database-version-control-with-migrations.md",
+    "html": "html/database-version-control-with-migrations.html",
+    "readingTime": 8
+  },
+  {
     "title": "Why Did My Customer Get Charged Twice? Duplicates, Retries, and Idempotency",
     "slug": "idempotency-retries-duplicate-payments",
     "date": "2026-12-12",
