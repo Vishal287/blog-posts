@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f24"/><stop offset="1" stop-color="#1c1544"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#7c4dff" stop-opacity=".5"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hl"><stop offset="0" stop-color="#4fe3d0"/><stop offset="1" stop-color="#a583ff"/></linearGradient><linearGradient id="a"><stop offset="0" stop-color="#3b5bfd"/><stop offset="1" stop-color="#2438b8"/></linearGradient><linearGradient id="at"><stop offset="0" stop-color="#6f8bff"/><stop offset="1" stop-color="#3b5bfd"/></linearGradient><linearGradient id="b"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#4f2bc4"/></linearGradient><linearGradient id="bt"><stop offset="0" stop-color="#a583ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient><linearGradient id="c"><stop offset="0" stop-color="#0fb5a6"/><stop offset="1" stop-color="#0a7a78"/></linearGradient><linearGradient id="ct"><stop offset="0" stop-color="#4fe3d0"/><stop offset="1" stop-color="#0fb5a6"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><circle cx="960" cy="350" r="380" fill="url(#glow)"/>
+<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="72" y="130" font-size="21" font-weight="700" fill="#4fe3d0" letter-spacing="3">DATABASE MIGRATIONS</text>
+<text x="72" y="216" font-size="58" font-weight="800" fill="#fff">Your code has Git.</text>
+<text x="72" y="288" font-size="58" font-weight="800" fill="url(#hl)">Does your database?</text>
+<text x="72" y="346" font-size="25" fill="#b9c0e0">Give every schema change a version</text>
+<rect x="72" y="430" width="500" height="104" rx="14" fill="#080b1c" stroke="#343b6e"/>
+<text x="98" y="472" font-family="Menlo, Consolas, monospace" font-size="19" fill="#fff"><tspan fill="#4fe3d0">$</tspan> run migrations</text>
+<text x="98" y="508" font-family="Menlo, Consolas, monospace" font-size="17" fill="#ffc857">Applying V4 backfill_user_email</text>
+<path d="M738 155V506" stroke="#5a63a0" stroke-width="4"/>
+<path d="M738 155H795" stroke="#ffc857" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="738" cy="155" r="12" fill="#ffc857"/>
+<path d="M738 506H795" stroke="#6f8bff" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="738" cy="506" r="12" fill="#0e1230" stroke="#6f8bff" stroke-width="5"/><path d="M738 414H795" stroke="#a583ff" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="738" cy="414" r="12" fill="#0e1230" stroke="#a583ff" stroke-width="5"/><path d="M738 322H795" stroke="#4fe3d0" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="738" cy="322" r="12" fill="#0e1230" stroke="#4fe3d0" stroke-width="5"/>
+<text x="738" y="552" text-anchor="middle" font-size="16" font-weight="600" fill="#b9c0e0">Git commits</text>
+<path d="M795 474V538A165 36 0 0 0 1125 538V474Z" fill="url(#a)"/>
+<ellipse cx="960" cy="474" rx="165" ry="36" fill="url(#at)"/>
+<text x="960" y="539" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="18" fill="#fff"><tspan font-weight="800">V1</tspan><tspan dx="12">create_users</tspan></text><path d="M795 382V446A165 36 0 0 0 1125 446V382Z" fill="url(#b)"/>
+<ellipse cx="960" cy="382" rx="165" ry="36" fill="url(#bt)"/>
+<text x="960" y="447" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="18" fill="#fff"><tspan font-weight="800">V2</tspan><tspan dx="12">create_orders</tspan></text><path d="M795 290V354A165 36 0 0 0 1125 354V290Z" fill="url(#c)"/>
+<ellipse cx="960" cy="290" rx="165" ry="36" fill="url(#ct)"/>
+<text x="960" y="355" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="18" fill="#fff"><tspan font-weight="800">V3</tspan><tspan dx="12">add_user_email</tspan></text>
+<g stroke="#ffc857" stroke-width="2.5" stroke-dasharray="8 6"><path d="M795 122V176A165 36 0 0 0 1125 176V122A165 36 0 0 1 795 122Z" fill="#ffc857" fill-opacity=".14" stroke="none"/><path d="M795 122V176A165 36 0 0 0 1125 176V122" fill="none"/><ellipse cx="960" cy="122" rx="165" ry="36" fill="#ffc857" fill-opacity=".22"/></g>
+<text x="960" y="188" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="17" fill="#ffe2a3"><tspan font-weight="800">V4</tspan><tspan dx="9">backfill_user_email</tspan></text>
+<path d="M960 226V276M947 263L960 277L973 263" fill="none" stroke="#ffc857" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
