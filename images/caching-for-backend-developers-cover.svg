@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2730"/><stop offset="1" stop-color="#2e3d49"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c6f432"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a65"/></marker>
+</defs>
+<g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="900" cy="320" r="290" fill="#34444f" opacity="0.55"/>
+
+<text x="72" y="160" font-size="21" font-weight="700" fill="#c6f432" letter-spacing="3">SYSTEM DESIGN · REDIS</text>
+<text x="72" y="246" font-size="60" font-weight="800" fill="#ffffff">Caching for</text>
+<text x="72" y="316" font-size="60" font-weight="800" fill="#c6f432">backend</text>
+<text x="72" y="386" font-size="60" font-weight="800" fill="#c6f432">developers</text>
+<text x="72" y="442" font-size="25" fill="#b9c6cf">Patterns, eviction and invalidation</text>
+<text x="72" y="506" font-size="19" fill="#8fa0ab" font-family="Menlo, Consolas, monospace">hit ratio = hits / (hits + misses)</text>
+
+<g id="drawing">
+  <!-- incoming reads -->
+  <text x="690" y="92" font-size="16" font-weight="700" fill="#b9c6cf" letter-spacing="2">READS</text>
+  <g stroke="#c6f432" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)">
+    <line x1="720" y1="112" x2="720" y2="196"/>
+    <line x1="800" y1="112" x2="800" y2="196"/>
+    <line x1="880" y1="112" x2="880" y2="196"/>
+    <line x1="960" y1="112" x2="960" y2="196"/>
+  </g>
+  <!-- miss path around the cache -->
+  <path d="M1068,112 L1068,432" stroke="#ff8a65" stroke-width="6" stroke-linecap="round" fill="none" marker-end="url(#am)"/>
+  <text x="1086" y="300" font-size="17" font-weight="800" fill="#ff8a65" transform="rotate(90 1086 300)" text-anchor="middle" letter-spacing="2">MISS</text>
+
+  <!-- cache -->
+  <rect x="680" y="212" width="360" height="188" rx="18" fill="#121a20" stroke="#c6f432" stroke-width="3"/>
+  <text x="704" y="248" font-size="17" font-weight="800" fill="#c6f432" letter-spacing="3">CACHE</text>
+  <rect x="938" y="230" width="80" height="28" rx="14" fill="#c6f432"/>
+  <text x="978" y="250" font-size="16" font-weight="800" fill="#121a20" text-anchor="middle">HIT</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="17">
+    <rect x="700" y="272" width="320" height="34" rx="8" fill="#26323b"/>
+    <text x="714" y="295" fill="#ffffff">product:v3:123</text>
+    <text x="1006" y="295" fill="#c6f432" text-anchor="end">TTL 300s</text>
+    <rect x="700" y="314" width="320" height="30" rx="8" fill="#1c262d"/>
+    <text x="714" y="335" fill="#8fa0ab">product:v3:124</text>
+    <rect x="700" y="350" width="320" height="28" rx="8" fill="#182127" stroke="#ff8a65" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="714" y="370" fill="#7d8c95" font-size="15">product:v3:125</text>
+    <line x1="712" y1="365" x2="842" y2="365" stroke="#ff8a65" stroke-width="2"/>
+    <text x="1006" y="370" fill="#ff8a65" font-size="15" font-weight="700" text-anchor="end">LRU evicted</text>
+  </g>
+
+  <!-- database -->
+  <g>
+    <path d="M900,460 L900,550 A100,24 0 0 0 1100,550 L1100,460" fill="#55666f"/>
+    <ellipse cx="1000" cy="460" rx="100" ry="24" fill="#7b8c95"/>
+    <path d="M900,505 A100,24 0 0 0 1100,505" stroke="#3f4e57" stroke-width="3" fill="none"/>
+    <text x="1000" y="540" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="2">DATABASE</text>
+  </g>
+  <!-- fill back into cache -->
+  <path d="M900,486 C820,486 800,460 800,414" stroke="#ff8a65" stroke-width="4" stroke-dasharray="8 7" fill="none" marker-end="url(#am)"/>
+  <text x="700" y="470" font-size="15" fill="#ffb59c">write to cache</text>
+</g>
+</g>
+</svg>
