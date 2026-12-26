@@ -1,0 +1,89 @@
+<p>When our application grows and more users start using it, we start thinking about scaling it. But does scaling the application actually solve the problem? In some cases, yes. But when we scale our system at the initial level, we face another problem, or at least see a potential issue: a bottleneck, which is the database.</p>
+<p>We are scaling the servers that serve and handle the users&#39; traffic, but all of those servers still communicate with our database, which is the single source of truth. We have options to scale the database when we need to, and cloud databases now offer advanced options like auto-scaling. But if we run our own in-house database, it&#39;s still a problem.</p>
+<p>Later, we can go with database sharding or replication (read or write replicas), but all these techniques require more effort and big changes in the infrastructure. First, we need to understand the requirements. For example, is the traffic that comes into our system read-heavy or write-heavy? What can we implement in our system, with less effort, before going for large changes?</p>
+<p>In this post, we look at one solution that makes our system faster and reduces the load on the database during traffic spikes: caching. You&#39;ll learn what caching is, why we need it, where it&#39;s used, some common caching patterns, eviction policies and invalidation.</p>
+<h2>What is caching?</h2>
+<p>Caching is the process of storing computed results that users request frequently. With it, we respond to users with data quickly, without hitting the actual source (like the database) every time.</p>
+<p>In caching, we use two very common terms:</p>
+<ul>
+<li><strong>Cache hit:</strong> when a user asks for some data, we first check the cache before going to the actual source. If the key matches, it&#39;s called a cache hit, and we return that result.</li>
+<li><strong>Cache miss:</strong> no key in the cache matches the request, so the request goes to the actual server. We call this a cache miss.</li>
+</ul>
+<p>There is one formula to measure the cache&#39;s effectiveness:</p>
+<pre><code>Hit ratio = hits / (hits + misses)
+</code></pre>
+<p>From a system design point of view, the cache is just a layer between the application and the database. This is only one example; we use caching in other places too.</p>
+<h2>Is Redis the only option?</h2>
+<p>When we talk about caching, one name we hear many times and in many places is Redis. Yes, we use Redis in many places for caching, because it&#39;s a fast, in-memory data store, and it provides other options that give us more flexibility and handle some of the rest of the things for us. But is Redis the only option for caching?</p>
+<p>No. Redis is one tool we use, but Redis is not the same thing as caching. Caching is the technique; Redis is one tool that makes it easy for us. There are other techniques and processes available for caching:</p>
+<ul>
+<li><strong>In-process (application) caching:</strong> create a map in our application at the code level, use it for caching and store all the results in it. But there are some problems here. As the cache grows, memory becomes the bottleneck at some point. Also, with code-level caching, when our application scales horizontally, each server has its own copy, and no shared copy exists.</li>
+<li><strong>Memcached:</strong> an open-source, in-memory key-value caching system. It&#39;s similar to Redis, but it has some limitations, and we need to manage some things ourselves:<ul>
+<li><strong>No persistence:</strong> data lives only in memory, so a restart empties the cache.</li>
+<li><strong>No replication:</strong> there is no built-in replication or failover; the client spreads keys across servers.</li>
+<li><strong>Strings only:</strong> values are plain strings, with no lists, hashes or sorted sets like Redis.</li>
+<li><strong>Limited security:</strong> authentication (SASL) is limited and off by default, so we rely on network isolation.</li>
+</ul>
+</li>
+<li><strong>Browser caching:</strong> using HTTP headers, browsers provide caching with some limitations. We mostly use this for front-end use cases, not in all cases. It depends on the use case.</li>
+</ul>
+<h2>Common caching patterns (how data gets in and out)</h2>
+<ul>
+<li><strong>Cache-aside (lazy loading):</strong> the app checks the cache. On a miss, it reads the database, writes the result to the cache, and returns it. This is the most common pattern and the default choice.</li>
+<li><strong>Read-through:</strong> the cache library loads from the database itself on a miss.</li>
+<li><strong>Write-through:</strong> every write goes to the cache and the database together. The cache stays fresh, but writes get slower.</li>
+<li><strong>Write-behind (write-back):</strong> write to the cache now and to the database later, asynchronously. Fast, but data is lost if the cache crashes.</li>
+<li><strong>Write-around:</strong> writes go only to the database, and the cache fills on later reads.</li>
+<li><strong>Refresh-ahead:</strong> popular keys are refreshed before they expire.</li>
+</ul>
+<h2>Is storing data in the cache the complete solution?</h2>
+<p>No. Storing and accessing data is not a complete solution; we need to manage it too. If we just store data and never clean it, the memory will be full at some point. So we need to delete data from the cache, and we use some techniques for that:</p>
+<ul>
+<li><strong>LRU (Least Recently Used):</strong> evicts the item that hasn&#39;t been accessed for the longest time. This is the most widely used default.</li>
+<li><strong>LFU (Least Frequently Used):</strong> evicts the item with the lowest total access count. Good when certain items are consistently popular over long periods.</li>
+<li><strong>FIFO (First In, First Out):</strong> evicts the oldest item added to the cache, regardless of how often it is accessed.</li>
+<li><strong>TTL (Time To Live):</strong> an expiration mechanism rather than a full-memory eviction rule: each key is given a timer (e.g., 300 seconds) and automatically deleted once it expires.</li>
+</ul>
+<p>If we don&#39;t set any policy, what happens when the memory is full depends on the tool we use. For example, Redis&#39;s default <code>maxmemory-policy</code> is <code>noeviction</code>: once the <code>maxmemory</code> limit is reached, Redis rejects new writes with an OOM (out of memory) error, while reads still work.</p>
+<h2>Cache invalidation</h2>
+<p>When we talk about managing the cache, there is one more concept: invalidation. Invalidation means removing or marking a cached value so the next read goes to the actual source instead of the cache. We use it when we have new data and need to clear the old value, or when the structure of the data changes.</p>
+<p>Some common invalidation techniques:</p>
+<ul>
+<li><strong>TTL-based:</strong> simple, but data is stale until the key expires.</li>
+<li><strong>Explicit invalidation on write:</strong> update the database, then delete the cache key. Don&#39;t update the key in place. Why delete instead of update: two concurrent writes can leave the cache holding the older value.</li>
+<li><strong>Event-driven invalidation:</strong> MongoDB change streams or a message queue like RabbitMQ or Kafka publish change events, and the cache listens.</li>
+<li><strong>Versioned keys:</strong> <code>product:v3:123</code>. Bump the version and the old keys simply age out.</li>
+</ul>
+<h3>A race condition to watch for</h3>
+<p>Even when you delete the key on every write, one race can still put old data back in the cache:</p>
+<ol>
+<li>A reader misses the cache and reads the old value from the database.</li>
+<li>Before the reader writes it to the cache, a writer updates the database and deletes the cache key.</li>
+<li>The delayed reader now writes the old value into the cache.</li>
+<li>The cache serves that old value until the key expires.</li>
+</ol>
+<p>Fixes: a short TTL as a safety net, delayed double delete (delete the key again a short time after the write), or version checks (write to the cache only if the version is newer).</p>
+<h2>Where does caching exist?</h2>
+<ul>
+<li><strong>Client/browser level:</strong> the browser&#39;s HTTP cache, controlled by <code>Cache-Control</code> headers</li>
+<li><strong>Network level:</strong> CDN edge servers, like Cloudflare or Amazon CloudFront</li>
+<li><strong>Application level:</strong> an in-process map or a shared cache like Redis</li>
+<li><strong>Database level:</strong> the database&#39;s own memory cache, like PostgreSQL&#39;s shared buffers or MongoDB&#39;s WiredTiger cache</li>
+<li><strong>DNS level:</strong> resolvers and the operating system cache DNS records for their TTL</li>
+<li><strong>Hardware level:</strong> CPU L1, L2 and L3 caches</li>
+</ul>
+<h2>What data should we not cache?</h2>
+<ul>
+<li>Data that is updated frequently</li>
+<li>Data that users don&#39;t query or request many times</li>
+<li>Large amounts of data</li>
+<li>And so on</li>
+</ul>
+<p>We need to make caching decisions based on our requirements and needs.</p>
+<h2>Caching is not only for databases</h2>
+<p>One more thing: caching is not only used to save database operations. We also use it wherever we need to save computation and give a fast response, for example, LLM response caching.</p>
+<h2>The takeaway</h2>
+<p>Before you shard your database or add replicas, check whether your traffic is read-heavy. If it is, a cache in front of the database can take most of the read load with a much smaller change. Start with cache-aside, set a TTL and an eviction policy, and delete the cache key whenever the data changes. Then track your hit ratio to see whether the cache is actually helping.</p>
+<h2>What&#39;s next</h2>
+<p>This post covers the basics. In upcoming posts, I&#39;ll go into advanced caching topics: what happens when a popular key expires and thousands of requests hit the database at the same time (cache stampede), requests for keys that don&#39;t exist (cache penetration), keeping the cache consistent across multiple servers, and scaling Redis itself.</p>
+<p>Have questions about caching, or a caching bug you&#39;ve faced in production? Reach out. I&#39;d love to hear how you&#39;re handling it.</p>

@@ -1,5 +1,22 @@
 [
   {
+    "title": "Caching for Backend Developers: Patterns, Eviction and Invalidation",
+    "slug": "caching-for-backend-developers",
+    "date": "2026-12-26",
+    "description": "Why scaling your servers still leaves the database as the bottleneck, and how caching takes the load off: cache hits and misses, Redis and its alternatives, read and write patterns, eviction policies and invalidation.",
+    "tags": [
+      "Caching",
+      "Redis",
+      "System Design",
+      "Performance",
+      "Backend"
+    ],
+    "cover": "https://raw.githubusercontent.com/Vishal287/blog-posts/main/images/caching-for-backend-developers-cover.png",
+    "file": "posts/caching-for-backend-developers.md",
+    "html": "html/caching-for-backend-developers.html",
+    "readingTime": 8
+  },
+  {
     "title": "Your Code Has Git. Does Your Database?",
     "slug": "database-version-control-with-migrations",
     "date": "2026-12-19",
